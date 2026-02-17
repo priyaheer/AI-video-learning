@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Video Learning Tool - AI-Powered Education</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header Section -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-graduation-cap"></i>
+                <h1>Smart Video Learning Tool</h1>
+            </div>
+            <p class="tagline">Transform YouTube videos into structured learning experiences</p>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            
+            <!-- Input Section -->
+            <section class="input-section">
+                <div class="card">
+                    <h2><i class="fas fa-link"></i> Enter YouTube Video URL</h2>
+                    <div class="input-group">
+                        <input 
+                            type="text" 
+                            id="videoUrl" 
+                            class="url-input" 
+                            placeholder="https://www.youtube.com/watch?v=..."
+                            autocomplete="off"
+                        >
+                        <button id="processBtn" class="btn btn-primary">
+                            <i class="fas fa-magic"></i> Generate Learning Content
+                        </button>
+                    </div>
+                    <p class="help-text">
+                        <i class="fas fa-info-circle"></i> 
+                        Paste any educational YouTube video URL to get summary, key points, and quiz
+                    </p>
+                </div>
+            </section>
+
+            <!-- Loading State -->
+            <div id="loadingState" class="loading-state" style="display: none;">
+                <div class="spinner"></div>
+                <p>Processing your video... This may take 30-60 seconds</p>
+                <small>Fetching transcript and generating AI-powered content...</small>
+            </div>
+
+            <!-- Error State -->
+            <div id="errorState" class="error-state" style="display: none;">
+                <i class="fas fa-exclamation-triangle"></i>
+                <h3>Oops! Something went wrong</h3>
+                <p id="errorMessage"></p>
+                <button id="retryBtn" class="btn btn-secondary">
+                    <i class="fas fa-redo"></i> Try Again
+                </button>
+            </div>
+
+            <!-- Results Section -->
+            <div id="resultsSection" style="display: none;">
+                
+                <!-- Summary Section -->
+                <section class="result-card summary-section">
+                    <div class="card">
+                        <div class="card-header">
+                            <h2><i class="fas fa-file-alt"></i> Summary</h2>
+                            <button class="copy-btn" data-target="summary">
+                                <i class="fas fa-copy"></i> Copy
+                            </button>
+                        </div>
+                        <div id="summaryContent" class="content-text"></div>
+                    </div>
+                </section>
+
+                <!-- Key Points Section -->
+                <section class="result-card keypoints-section">
+                    <div class="card">
+                        <div class="card-header">
+                            <h2><i class="fas fa-lightbulb"></i> Key Learning Points</h2>
+                            <button class="copy-btn" data-target="keypoints">
+                                <i class="fas fa-copy"></i> Copy
+                            </button>
+                        </div>
+                        <ul id="keyPointsList" class="key-points-list"></ul>
+                    </div>
+                </section>
+
+                <!-- Quiz Section -->
+                <section class="result-card quiz-section">
+                    <div class="card">
+                        <div class="card-header">
+                            <h2><i class="fas fa-question-circle"></i> Quiz - Test Your Understanding</h2>
+                            <div class="quiz-info">
+                                <span class="quiz-count">10 Questions</span>
+                                <span id="quizScore" class="quiz-score"></span>
+                            </div>
+                        </div>
+                        
+                        <div id="quizContainer">
+                            <!-- Quiz questions will be dynamically inserted here -->
+                        </div>
+                        
+                        <div class="quiz-actions">
+                            <button id="submitQuizBtn" class="btn btn-success">
+                                <i class="fas fa-check-circle"></i> Submit Quiz
+                            </button>
+                            <button id="resetQuizBtn" class="btn btn-secondary" style="display: none;">
+                                <i class="fas fa-redo"></i> Retake Quiz
+                            </button>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 Smart Video Learning Tool | AI-Powered Education</p>
+            <p>Built with <i class="fas fa-heart"></i> using Flask, OpenAI, and YouTube Transcript API</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>

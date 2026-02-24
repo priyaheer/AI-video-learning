@@ -8,6 +8,10 @@ defusedxml==0.7.1
 distro==1.9.0
 Flask==3.0.0
 Flask-Cors==4.0.0
+google-api-python-client==2.149.0
+google-auth==2.35.0
+google-auth-oauthlib==1.2.1
+google-auth-httplib2==0.2.0
 groq==1.0.0
 gunicorn==25.1.0
 h11==0.16.0
@@ -29,4 +33,3 @@ typing-inspection==0.4.2
 typing_extensions==4.15.0
 urllib3==2.6.3
 Werkzeug==3.1.5
-youtube-transcript-api==1.2.4
